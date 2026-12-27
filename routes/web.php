@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\BaseController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -34,6 +35,7 @@ Route::controller(BaseController::class)->group(function () {
     Route::get('/insertRecord', 'insertRecord')->name('insertRecord');
     Route::get('/deleteDatasheet', 'deleteDatasheet')->middleware(['auth', 'verified'])->name('deleteDatasheet');
     Route::get('/allpdf', 'allpdf')->middleware(['auth', 'verified'])->name('allpdf');
+    Route::get('/cad/download/{id}', 'cadDownload')->name('cad.download')->middleware(['auth', 'verified']);
 });
 
 Route::get('/dashboard', function () {
@@ -48,6 +50,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+// Admin routes
+Route::middleware('auth')->group(function () {
+    Route::get('/admin', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
 });
 
 require __DIR__ . '/auth.php';

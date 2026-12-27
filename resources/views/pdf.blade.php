@@ -405,23 +405,21 @@
         <section style="width: 100%;">
             <div style="width: 50%; display: inline-block; vertical-align: middle; float: left;">
                 <p style="margin-bottom: 0; font-size: 12px;;">Tous nos plans sont disponibles sous les format suivants:</p>
-
-
+                <ul style="display: inline-block; vertical-align: top; padding-left: 0; list-style: none;">
+                    <li style="font-size: 12px; margin-right: 1rem;">2D <span>.dwg</span></li>
+                    <li style="font-size: 12px; margin-right: 1rem;">3D <span>.step</span></li>
+                    <li style="font-size: 12px;">Revit <span>.rfa</span></li>
+                </ul>
             </div>
             <div style="width: 50%; display: inline-block; vertical-align: middle; float: right;">
                 <div style="text-align: center;">
-                    <div style="display: inline-block; vertical-align: top;">
-                        <span style="font-size: 13.5px;">2D</span><br>
-                        <span>.dwg</span>
-                    </div>
-                    <div style="display: inline-block; vertical-align: top; margin-left: 2rem;">
-                        <span style="font-size: 13.5px;">3D</span><br>
-                        <span>.step</span>
-                    </div>
-                    <div style="display: inline-block; vertical-align: top; margin-left: 2rem;">
-                        <span style="font-size: 13.5px;">Revit</span><br>
-                        <span>.rfa</span>
-                    </div>
+                    @if($data->product_model)
+                        <a href="{{ route('cad.download', ['id' => $data->id]) }}"
+                           style="display: inline-block; background: #41869F; color: white; padding: 8px 16px; border-radius: 4px; font-size: 12px;"
+                           target="_blank">
+                            Download CAD
+                        </a>
+                    @endif
                 </div>
             </div>
             <div style="clear: both;"></div>

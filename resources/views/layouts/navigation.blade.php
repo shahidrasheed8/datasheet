@@ -43,6 +43,8 @@
                         </x-dropdown-link>
 
                         <!-- Authentication -->
+                        @if (Route::has('verification.verify'))
+                        @auth
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
                             <x-dropdown-link :href="route('logout')"
@@ -51,6 +53,14 @@
                                 {{ __('Log Out') }}
                             </x-dropdown-link>
                         </form>
+                        @if (! Auth::user()->hasVerifiedEmail())
+                            <x-dropdown-link href="{{ route('verification.notice') }}"
+                                class="text-sm align-baseline font-medium text-indigo-600 underline">
+                                {{ __('Verify email') }}
+                            </x-dropdown-link>
+                        @endif
+                        @endauth
+                        @endif
                     </x-slot>
                 </x-dropdown>
             </div>
