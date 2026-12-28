@@ -59,16 +59,11 @@ class BaseController extends Controller
     }
     public function deleteDatasheet(Request $request)
     {
-        $id = Auth::user()->id; // Assuming ids are sent as an array in the request
+        $userId = $request->user()->id;
 
-        // Validate the request data if necessary
+        Datasheet::where('user_id', $userId)->delete();
 
-        // Delete the records
-        Datasheet::where('user_id', $id)->delete;
-
-
-        // Optionally, you can return a response
-        return redirect()->back();
+        return redirect()->back()->with('status', 'Datasheets deleted successfully.');
     }
     // public function pdf()
     // {
