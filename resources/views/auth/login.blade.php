@@ -29,10 +29,11 @@
             @endif
         </div>
 
-        {{-- @if (Route::has('register'))
-            <a class="text-link" href="{{ route('register') }}">{{ __('Register') }}</a>
-        @endif --}}
-
         <x-primary-button>{{ __('Log in') }}</x-primary-button>
+
+        <div class="login-foot">
+            {{ __('No account yet?') }}
+            <a class="text-link" href="{{ route('register') }}">{{ __('Register') }}</a>
+        </div>
     </form>
 </x-guest-layout>

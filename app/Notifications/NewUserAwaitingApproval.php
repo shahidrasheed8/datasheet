@@ -25,7 +25,7 @@ class NewUserAwaitingApproval extends Notification
         return (new MailMessage)
             ->subject('Nouvelle inscription à valider')
             ->greeting('Bonjour,')
-            ->line('Un nouvel utilisateur demande un accès au générateur de fiches techniques.')
+            ->line('Un nouvel utilisateur a vérifié son adresse email et demande un accès au générateur de fiches techniques.')
             ->line('Nom : '.$name)
             ->line('Email : '.$this->user->email)
             ->action('Valider le compte', route('admin.dashboard'))

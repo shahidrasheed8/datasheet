@@ -68,6 +68,10 @@ class AdminDashboardController extends Controller
      */
     public function approve(User $user)
     {
+        if (! $user->isApproved() && ! $user->hasVerifiedEmail()) {
+            return back()->with('status', __(':email must verify their email address first.', ['email' => $user->email]));
+        }
+
         // Conditional update, so a double click cannot send the mail twice.
         $approved = User::whereKey($user->id)->whereNull('approved_at')->update(['approved_at' => now()]);
 

@@ -12,6 +12,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\URL;
 use Tests\TestCase;
 
 class AccountApprovalTest extends TestCase
@@ -29,6 +30,11 @@ class AccountApprovalTest extends TestCase
         return User::factory()->create(['email' => 'boss@example.com']);
     }
 
+    private function verificationLink(User $user): string
+    {
+        return URL::temporarySignedRoute('verification.verify', now()->addHour(), ['id' => $user->id, 'hash' => sha1($user->email)]);
+    }
+
     private function datasheetFor(User $user): Datasheet
     {
         $columns = array_diff(Schema::getColumnListing('product_models'), ['id', 'created_at', 'updated_at']);
@@ -41,7 +47,7 @@ class AccountApprovalTest extends TestCase
         ]);
     }
 
-    public function test_registration_alerts_admin_and_leaves_account_pending(): void
+    public function test_admin_is_alerted_only_after_the_user_verifies_their_email(): void
     {
         Notification::fake();
 
@@ -53,8 +59,40 @@ class AccountApprovalTest extends TestCase
         $user = User::firstWhere('email', 'new@example.com');
         $this->assertFalse($user->isApproved());
         Notification::assertSentTo($user, VerifyEmail::class);
+        Notification::assertSentOnDemandTimes(NewUserAwaitingApproval::class, 0);
+
+        $link = $this->verificationLink($user);
+        $this->actingAs($user)->get($link)->assertRedirect();
+        $this->actingAs($user->fresh())->get($link)->assertRedirect();
+
+        Notification::assertSentOnDemandTimes(NewUserAwaitingApproval::class, 1);
         Notification::assertSentOnDemand(NewUserAwaitingApproval::class,
             fn ($n, $channels, $to) => $to->routes['mail'] === ['boss@example.com']);
+        $this->actingAs($user->fresh())->get('/datasheet')->assertRedirect(route('approval.notice'));
+    }
+
+    public function test_approved_user_who_changes_address_does_not_alert_the_admin(): void
+    {
+        Notification::fake();
+        $user = User::factory()->unverified()->create();
+
+        $this->actingAs($user)->get($this->verificationLink($user))->assertRedirect();
+
+        $this->assertTrue($user->fresh()->hasVerifiedEmail());
+        Notification::assertNothingSent();
+    }
+
+    public function test_admin_cannot_approve_an_unverified_account(): void
+    {
+        Notification::fake();
+        $user = User::factory()->pending()->unverified()->create();
+
+        $this->actingAs($this->admin())->get('/admin')->assertOk()
+            ->assertSee('E-mail non vérifié')->assertDontSee(route('admin.users.approve', $user));
+        $this->post(route('admin.users.approve', $user))->assertRedirect()->assertSessionHas('status');
+
+        $this->assertNull($user->fresh()->approved_at);
+        Notification::assertNothingSent();
     }
 
     public function test_pending_user_is_blocked_until_approved(): void

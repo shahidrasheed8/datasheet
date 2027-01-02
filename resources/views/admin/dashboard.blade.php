@@ -1,5 +1,5 @@
 @php
-    $pendingCount = $users->reject->isApproved()->count();
+    $pendingCount = $users->reject->isApproved()->filter->hasVerifiedEmail()->count();
 @endphp
 <x-app-layout>
     <x-slot name="header">
@@ -54,6 +54,8 @@
                             <td data-label="{{ __('Access') }}">
                                 @if ($user->isApproved())
                                     <span class="status-badge">{{ __('Approved') }}</span>
+                                @elseif (! $user->hasVerifiedEmail())
+                                    <span class="status-badge waiting">{{ __('E-mail non vérifié') }}</span>
                                 @else
                                     <form method="POST" action="{{ route('admin.users.approve', $user) }}">
                                         @csrf
