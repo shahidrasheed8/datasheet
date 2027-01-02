@@ -101,5 +101,12 @@
     "Veuillez saisir un nombre entier.": "Introduzca un número entero.",
     "Ce modèle n'existe plus, veuillez en choisir un autre.": "Este modelo ya no existe, elija otro.",
     "Votre compte est en attente de validation par un administrateur. Vous recevrez un email dès qu'il sera validé.": "Su cuenta está pendiente de aprobación por un administrador. Recibirá un correo cuando se apruebe.",
-    "Se déconnecter": "Cerrar sesión"
+    "Se déconnecter": "Cerrar sesión",
+    "Menu": "Menú",
+    "Mode clair / sombre": "Modo claro / oscuro",
+    "En attente de validation": "Pendiente de aprobación",
+    "Vos fiches techniques": "Sus fichas técnicas",
+    "Modèles disponibles": "Modelos disponibles",
+    "Dernières fiches techniques": "Últimas fichas técnicas",
+    "Tout voir": "Ver todo"
 }

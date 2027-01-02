@@ -1,32 +1,32 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+<head>
+    @include('layouts.head')
+</head>
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+<body>
+    <main class="login-wrap">
+        <div class="login-theme-wrap"><x-theme-toggle /></div>
 
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
-    <body class="font-sans text-gray-900 antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
-            <div>
-                <a href="/">
-                    <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
-                </a>
-            </div>
+        <svg class="flow-motif" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" fill="none" stroke-linecap="round" aria-hidden="true">
+            <path d="M -20 480 C 150 480, 180 300, 340 300 S 520 120, 820 140" stroke="#2F7C84" stroke-width="2" stroke-dasharray="2 10" />
+            <path d="M -20 180 C 120 220, 260 60, 430 90 S 640 260, 830 220" stroke="#3E4A52" stroke-width="1.5" stroke-dasharray="1 8" />
+            <circle cx="150" cy="424" r="5" fill="#E8A33D" />
+            <circle cx="640" cy="143" r="5" fill="#E8A33D" />
+        </svg>
 
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
-                {{ $slot }}
-            </div>
+        <div class="login-card">
+            <a href="/" class="logo"><x-application-logo /></a>
+            @isset($title)
+                <h1>{{ $title }}</h1>
+            @endisset
 
-            <x-language-switcher class="mt-4" />
+            {{ $slot }}
         </div>
-    </body>
+
+        <x-language-switcher />
+    </main>
+</body>
+
 </html>

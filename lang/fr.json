@@ -101,5 +101,12 @@
     "Veuillez saisir un nombre entier.": "Veuillez saisir un nombre entier.",
     "Ce modèle n'existe plus, veuillez en choisir un autre.": "Ce modèle n'existe plus, veuillez en choisir un autre.",
     "Votre compte est en attente de validation par un administrateur. Vous recevrez un email dès qu'il sera validé.": "Votre compte est en attente de validation par un administrateur. Vous recevrez un email dès qu'il sera validé.",
-    "Se déconnecter": "Se déconnecter"
+    "Se déconnecter": "Se déconnecter",
+    "Menu": "Menu",
+    "Mode clair / sombre": "Mode clair / sombre",
+    "En attente de validation": "En attente de validation",
+    "Vos fiches techniques": "Vos fiches techniques",
+    "Modèles disponibles": "Modèles disponibles",
+    "Dernières fiches techniques": "Dernières fiches techniques",
+    "Tout voir": "Tout voir"
 }

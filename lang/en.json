@@ -101,5 +101,12 @@
     "Veuillez saisir un nombre entier.": "Please enter a whole number.",
     "Ce modèle n'existe plus, veuillez en choisir un autre.": "This model no longer exists, please choose another one.",
     "Votre compte est en attente de validation par un administrateur. Vous recevrez un email dès qu'il sera validé.": "Your account is awaiting approval by an administrator. You will receive an email once it is approved.",
-    "Se déconnecter": "Log out"
+    "Se déconnecter": "Log out",
+    "Menu": "Menu",
+    "Mode clair / sombre": "Light / dark mode",
+    "En attente de validation": "Waiting for approval",
+    "Vos fiches techniques": "Your datasheets",
+    "Modèles disponibles": "Available models",
+    "Dernières fiches techniques": "Latest datasheets",
+    "Tout voir": "See all"
 }

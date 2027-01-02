@@ -1,7 +1,9 @@
 <x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
+    <x-slot name="title">{{ __('En attente de validation') }}</x-slot>
+
+    <p class="sub">
         {{ __("Votre compte est en attente de validation par un administrateur. Vous recevrez un email dès qu'il sera validé.") }}
-    </div>
+    </p>
 
     <form method="POST" action="{{ route('logout') }}">
         @csrf

@@ -1,126 +1,108 @@
+@php
+    $pendingCount = $users->reject->isApproved()->count();
+@endphp
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Administrator Dashboard') }}
-        </h2>
+        <h1>{{ __('Administrator Dashboard') }}</h1>
     </x-slot>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900">
-                    @if (session('status'))
-                        <div class="alert alert-info">{{ session('status') }}</div>
-                    @endif
+    @if (session('status'))
+        <div class="alert-banner success" role="status">{{ session('status') }}</div>
+    @endif
 
-                    <h3 class="font-heading text-xl font-semibold text-gray-900 mb-4">{{ __('Users') }}</h3>
-
-                    <div class="overflow-x-auto">
-                        <table class="min-w-full bg-white rounded-lg shadow-sm">
-                            <thead class="bg-gray-50">
-                                <tr>
-                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ __('User') }}</th>
-                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ __('Email') }}</th>
-                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ __('Datasheets') }}</th>
-                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ __('Registered') }}</th>
-                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ __('Access') }}</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach ($users as $user)
-                                <tr class="border-b bg-white shadow">
-                                    <td class="px-6 py-4 whitespace-nowrap">
-                                        <div class="flex items-center">
-                                            <div class="flex-shrink-0 h-6 w-6 rounded-full bg-indigo-500 flex items-center justify-center">
-                                                <svg class="h-3 w-3 text-current" stroke="currentColor" fill="none" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7v1h14v-1a7 7 0 00-7-7z" />
-                                                </svg>
-                                            </div>
-                                            <span class="ml-3">{{ $user->name }}</span>
-                                        </div>
-                                    </td>
-                                    <td class="px-6 py-4 whitespace-nowrap">
-                                        <div class="text-sm text-gray-500">{{ $user->email }}</div>
-                                    </td>
-                                    <td class="px-6 py-4 whitespace-nowrap">
-                                        <div class="text-sm text-gray-500">{{ $datasheetCountMap[$user->id] ?? 0 }}</div>
-                                    </td>
-                                    <td class="px-6 py-4 whitespace-nowrap">
-                                        <div class="text-sm text-gray-500">
-                                            @if ($user->created_at)
-                                                {{ \Carbon\Carbon::parse($user->created_at)->isoFormat('ll') }}
-                                            @else
-                                                N/A
-                                            @endif
-                                        </div>
-                                    </td>
-                                    <td class="px-6 py-4 whitespace-nowrap">
-                                        @if ($user->isApproved())
-                                            <span class="badge bg-success">{{ __('Approved') }}</span>
-                                        @else
-                                            <form method="POST" action="{{ route('admin.users.approve', $user) }}">
-                                                @csrf
-                                                <button type="submit" class="btn btn-sm btn-dark bg-dark">{{ __('Approve') }}</button>
-                                            </form>
-                                        @endif
-                                    </td>
-                                </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <h3 class="font-heading text-xl font-semibold text-gray-900 mt-6 mb-4">{{ __('Recent Activities') }}</h3>
-
-                    @if (count($recentActivities) > 0)
-                        <div class="overflow-x-auto">
-                            <table class="min-w-full bg-white rounded-lg shadow-sm">
-                                <thead class="bg-gray-50">
-                                    <tr>
-                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ __('User') }}</th>
-                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ __('Email') }}</th>
-                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ __('Action') }}</th>
-                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ __('Details') }}</th>
-                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ __('Date') }}</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach ($recentActivities as $activity)
-                                    <tr class="border-b bg-white shadow-sm">
-                                        <td class="px-6 py-4 whitespace-nowrap">
-                                            <div class="flex items-center">
-                                                <div class="flex-shrink-0 h-6 w-6 rounded-full bg-indigo-500 flex items-center justify-center">
-                                                    <svg class="h-3 w-3 text-current" stroke="currentColor" fill="none" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7v1h14v-1a7 7 0 00-7-7z" />
-                                                    </svg>
-                                                </div>
-                                                <span class="ml-3">{{ $activity['user_name'] }}</span>
-                                            </div>
-                                        </td>
-                                        <td class="px-6 py-4 whitespace-nowrap">
-                                            <div class="text-sm text-gray-500">{{ $activity['user_email'] }}</div>
-                                        </td>
-                                        <td class="px-6 py-4 whitespace-nowrap">
-                                            <div class="text-sm font-medium">{{ $activity['action'] }}</div>
-                                        </td>
-                                        <td class="px-6 py-4 whitespace-nowrap">
-                                            <div class="text-sm text-gray-500">{{ $activity['details'] }}</div>
-                                        </td>
-                                        <td class="px-6 py-4 whitespace-nowrap">
-                                            <div class="text-sm text-gray-500">{{ \Carbon\Carbon::parse($activity['date'])->isoFormat('lll') }}</div>
-                                        </td>
-                                    </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-                        </div>
-                    @else
-                        <div class="py-8 text-center text-gray-500">
-                            <p>{{ __('No recent activities found.') }}</p>
-                        </div>
-                    @endif
-                </div>
-            </div>
+    <div class="stats">
+        <div class="stat">
+            <div class="label">{{ __('Users') }}</div>
+            <div class="val">{{ $users->count() }}</div>
+        </div>
+        <div @class(['stat', 'attention' => $pendingCount > 0])>
+            <div class="label">{{ __('En attente de validation') }}</div>
+            <div class="val">{{ $pendingCount }}</div>
+        </div>
+        <div class="stat">
+            <div class="label">{{ __('Datasheets') }}</div>
+            <div class="val">{{ array_sum($datasheetCountMap) }}</div>
         </div>
     </div>
+
+    <section class="panel">
+        <div class="panel-head"><h2>{{ __('Users') }}</h2></div>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>{{ __('User') }}</th>
+                        <th>{{ __('Datasheets') }}</th>
+                        <th>{{ __('Registered') }}</th>
+                        <th>{{ __('Access') }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($users as $user)
+                        <tr>
+                            <td>
+                                <div class="identity">
+                                    <div class="avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr($user->name, 0, 1)) }}</div>
+                                    <div>
+                                        <strong>{{ $user->name }}</strong>
+                                        <div class="email">{{ $user->email }}</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td data-label="{{ __('Datasheets') }}">{{ $datasheetCountMap[$user->id] ?? 0 }}</td>
+                            <td data-label="{{ __('Registered') }}" class="nowrap">{{ $user->created_at?->isoFormat('ll') ?? 'N/A' }}</td>
+                            <td data-label="{{ __('Access') }}">
+                                @if ($user->isApproved())
+                                    <span class="status-badge">{{ __('Approved') }}</span>
+                                @else
+                                    <form method="POST" action="{{ route('admin.users.approve', $user) }}">
+                                        @csrf
+                                        <button type="submit" class="btn-amber btn-small">{{ __('Approve') }}</button>
+                                    </form>
+                                @endif
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-head"><h2>{{ __('Recent Activities') }}</h2></div>
+        @if (count($recentActivities) > 0)
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>{{ __('User') }}</th>
+                            <th>{{ __('Action') }}</th>
+                            <th>{{ __('Details') }}</th>
+                            <th>{{ __('Date') }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($recentActivities as $activity)
+                            <tr>
+                                <td>
+                                    <div class="identity">
+                                        <div class="avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr($activity['user_name'], 0, 1)) }}</div>
+                                        <div>
+                                            <strong>{{ $activity['user_name'] }}</strong>
+                                            <div class="email">{{ $activity['user_email'] }}</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td data-label="{{ __('Action') }}">{{ $activity['action'] }}</td>
+                                <td data-label="{{ __('Details') }}">{{ $activity['details'] }}</td>
+                                <td data-label="{{ __('Date') }}" class="nowrap">{{ \Carbon\Carbon::parse($activity['date'])->isoFormat('lll') }}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        @else
+            <p class="empty-state">{{ __('No recent activities found.') }}</p>
+        @endif
+    </section>
 </x-app-layout>

@@ -101,5 +101,12 @@
     "Veuillez saisir un nombre entier.": "Bitte geben Sie eine ganze Zahl ein.",
     "Ce modèle n'existe plus, veuillez en choisir un autre.": "Dieses Modell ist nicht mehr vorhanden, bitte wählen Sie ein anderes.",
     "Votre compte est en attente de validation par un administrateur. Vous recevrez un email dès qu'il sera validé.": "Ihr Konto wartet auf die Freigabe durch einen Administrator. Sie erhalten eine E-Mail, sobald es freigegeben ist.",
-    "Se déconnecter": "Abmelden"
+    "Se déconnecter": "Abmelden",
+    "Menu": "Menü",
+    "Mode clair / sombre": "Heller / dunkler Modus",
+    "En attente de validation": "Wartet auf Freigabe",
+    "Vos fiches techniques": "Ihre Datenblätter",
+    "Modèles disponibles": "Verfügbare Modelle",
+    "Dernières fiches techniques": "Neueste Datenblätter",
+    "Tout voir": "Alle anzeigen"
 }
