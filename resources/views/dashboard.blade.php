@@ -16,7 +16,7 @@
 
                 </div>
                 <div class="p-6 text-gray-900">
-                    <a href="{{url('/datasheet')}}" class="btn-sm btn-dark bg-dark">Créer une fiche technique</a>
+                    <a href="{{url('/datasheet')}}" class="btn-sm btn-dark bg-dark">{{ __('Créer une fiche technique') }}</a>
 
                 </div>
             </div>

@@ -38,6 +38,12 @@ Route::controller(BaseController::class)->group(function () {
     Route::get('/cad/download/{id}/{format}', 'cadDownload')->name('cad.download')->middleware(['auth', 'verified', 'approved']);
 });
 
+Route::get('/language/{locale}', function (string $locale) {
+    abort_unless(array_key_exists($locale, config('locales')), 404);
+
+    return back()->withCookie(cookie('locale', $locale, 60 * 24 * 365));
+})->name('locale');
+
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified', 'approved'])->name('dashboard');

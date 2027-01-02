@@ -1,5 +1,8 @@
+@php
+    $term = fn ($value) => str_ireplace(array_keys(__('pdf.terms')), array_values(__('pdf.terms')), (string) $value);
+@endphp
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}">
 
 <head>
     <meta charset="UTF-8">
@@ -91,9 +94,9 @@
                     style="width: 50%; display: inline-block; vertical-align: top; box-sizing: border-box; float: left;">
                     <ul
                         style="display: inline-block; vertical-align: top; padding-left: 0; list-style: none; margin-right: 2rem; ">
-                        <li style="font-size: 13.5px; "><strong>Client</strong>:</li>
-                        <li style="font-size: 13.5px;"><strong>Projet</strong>:</li>
-                        <li style="font-size: 13.5px;"><strong>Date</strong>:</li>
+                        <li style="font-size: 13.5px; "><strong>{{ __('pdf.client') }}</strong>:</li>
+                        <li style="font-size: 13.5px;"><strong>{{ __('pdf.project') }}</strong>:</li>
+                        <li style="font-size: 13.5px;"><strong>{{ __('pdf.date') }}</strong>:</li>
                     </ul>
                     <ul style="display: inline-block; vertical-align: top; padding-left: 4.5em;  list-style: none;">
                         <li  style="font-size: 13px;" >{{ $data->client_name }}</li>
@@ -107,16 +110,16 @@
                     <ul
                         style="display: inline-block; vertical-align: top; padding-left: 0; list-style: none; /*! margin-left: 3rem; */ margin-top: 1rem;">
                         <li style="font-size: 13.5px;">
-                            <strong>Référence</strong>:
+                            <strong>{{ __('pdf.reference') }}</strong>:
                         </li>
                         <li style="font-size: 13.5px;">
-                            <strong>Tag#</strong>:
+                            <strong>{{ __('pdf.tag') }}</strong>:
                         </li>
                         <li style="font-size: 13.5px;">
-                            <strong>Quantité</strong>:
+                            <strong>{{ __('pdf.quantity') }}</strong>:
                         </li>
                         <li style="font-size: 13.5px;">
-                            <strong>Code Produit</strong>:
+                            <strong>{{ __('pdf.product_code') }}</strong>:
                         </li>
 
                     </ul>
@@ -133,7 +136,7 @@
             <section style="width: 100%; margin-top: -2rem; display: table;">
                 <div style="width: 16%; display: table-cell; vertical-align: middle;">
 
-                    <h5 style="color: #41869F; display: inline-block;">Fluide</h5>
+                    <h5 style="color: #41869F; display: inline-block;">{{ __('pdf.fluid') }}</h5>
 
                 </div>
                 <div style="width: 84%; display: table-cell; vertical-align: middle;">
@@ -150,14 +153,14 @@
                     style="width: 50%; display: inline-block; vertical-align: top; box-sizing: border-box; float: left;">
                     <ul
                         style="display: inline-block; vertical-align: top; padding-left: 0; list-style: none; margin-right: 2rem; ">
-                        <li style="font-size: 13.5px;"><strong>Fluide</strong>:</li>
-                        <li style="font-size: 13.5px;"><strong>Densité @ 20°C</strong>:</li>
-                        <li style="font-size: 13.5px;"><strong>Débit</strong>:</li>
-                        <li style="font-size: 13.5px;"><strong>Perte de charge</strong>:</li>
+                        <li style="font-size: 13.5px;"><strong>{{ __('pdf.fluid') }}</strong>:</li>
+                        <li style="font-size: 13.5px;"><strong>{{ __('pdf.density') }}</strong>:</li>
+                        <li style="font-size: 13.5px;"><strong>{{ __('pdf.flow_rate') }}</strong>:</li>
+                        <li style="font-size: 13.5px;"><strong>{{ __('pdf.pressure_drop') }}</strong>:</li>
                     </ul>
                     <ul style="display: inline-block; vertical-align: top; padding: 0 23px;  list-style: none; ">
                         @if ($data->fluid_value == '998.23')
-                        <li style="font-size: 13px;">Eau</li>
+                        <li style="font-size: 13px;">{{ __('pdf.water') }}</li>
                     @elseif ($data->fluid_value == '1014')
                         <li style="font-size: 13px;"> Glycol 10%</li>
                     @elseif ($data->fluid_value == '1116')
@@ -213,14 +216,14 @@
                     style="width: 50%; display: inline-block; vertical-align: top; box-sizing: border-box; float: right;">
                     <ul
                         style="display: inline-block; vertical-align: top; padding-left: 0; list-style: none; /*! margin-left: 3rem; */ margin-top: 1rem;">
-                        <li style="font-size: 13.5px;"><strong>Type de Fluide</strong>:</li>
-                        <li style="font-size: 13.5px;"><strong>Température</strong>:</li>
-                        <li style="font-size: 13.5px;"><strong>Pression Max.</strong>:</li>
+                        <li style="font-size: 13.5px;"><strong>{{ __('pdf.fluid_type') }}</strong>:</li>
+                        <li style="font-size: 13.5px;"><strong>{{ __('pdf.temperature') }}</strong>:</li>
+                        <li style="font-size: 13.5px;"><strong>{{ __('pdf.max_pressure') }}</strong>:</li>
 
                     </ul>
                     <ul
                         style="display: inline-block; vertical-align: top;  list-style: none; float: right; margin-right: 75px;">
-                        <li style="font-size: 13px;">Liquide clair sans solides</li>
+                        <li style="font-size: 13px;">{{ __('pdf.clear_liquid') }}</li>
                         <li style="font-size: 13px;">{{ $data->temperature }}</li>
                         <li style="font-size: 13px;">{{ $data->product_model->pressure }} bar</li>
                     </ul>
@@ -230,7 +233,7 @@
             <section style="width: 100%; margin-top: 1rem; display: table;">
                 <div style="width: 16%; display: table-cell; vertical-align: middle;">
 
-                    <h5 style="color: #41869F; display: inline-block;">Matériaux</h5>
+                    <h5 style="color: #41869F; display: inline-block;">{{ __('pdf.materials') }}</h5>
 
                 </div>
                 <div style="width: 84%; display: table-cell; vertical-align: middle;">
@@ -249,43 +252,43 @@
                     style="width: 50%; display: inline-block; vertical-align: top; box-sizing: border-box; float: left;">
                     <ul
                         style="display: inline-block; vertical-align: top; padding-left: 0; list-style: none; margin-right: 2rem; ">
-                        <li style="font-size: 13.5px;"><strong>Corps</strong>:</li>
-                        <li style="font-size: 13.5px;"><strong>Capot</strong>:</li>
-                        <li style="font-size: 13.5px;"><strong>Boulon Capot</strong>:</li>
-                        <li style="font-size: 13.5px;"><strong>Cartouche</strong>:</li>
-                        <li style="font-size: 13.5px;"><strong>Joint torique</strong>:</li>
-                        <li style="font-size: 13.5px;"><strong>Supportage</strong>:</li>
-                        <li style="font-size: 13.5px;"><strong>Orientation</strong>:</li>
+                        <li style="font-size: 13.5px;"><strong>{{ __('pdf.body') }}</strong>:</li>
+                        <li style="font-size: 13.5px;"><strong>{{ __('pdf.cover') }}</strong>:</li>
+                        <li style="font-size: 13.5px;"><strong>{{ __('pdf.cover_bolt') }}</strong>:</li>
+                        <li style="font-size: 13.5px;"><strong>{{ __('pdf.cartridge') }}</strong>:</li>
+                        <li style="font-size: 13.5px;"><strong>{{ __('pdf.o_ring') }}</strong>:</li>
+                        <li style="font-size: 13.5px;"><strong>{{ __('pdf.support') }}</strong>:</li>
+                        <li style="font-size: 13.5px;"><strong>{{ __('pdf.orientation') }}</strong>:</li>
                     </ul>
                     <ul style="display: inline-block; vertical-align: top; padding: 0 41px;  list-style: none;">
-                        <li style="font-size: 13px;">{{ $data->product_model->body_material }}</li>
-                        <li style="font-size: 13px;">{{ $data->product_model->cover_material }}</li>
-                        <li style="font-size: 13px;">{{ $data->product_model->cover_bolt_material }}</li>
-                        <li style="font-size: 13px;">{{ $data->product_model->cartridge_material }}</li>
-                        <li style="font-size: 13px;">{{ $data->product_model->o_ring_material }}</li>
+                        <li style="font-size: 13px;">{{ $term($data->product_model->body_material) }}</li>
+                        <li style="font-size: 13px;">{{ $term($data->product_model->cover_material) }}</li>
+                        <li style="font-size: 13px;">{{ $term($data->product_model->cover_bolt_material) }}</li>
+                        <li style="font-size: 13px;">{{ $term($data->product_model->cartridge_material) }}</li>
+                        <li style="font-size: 13px;">{{ $term($data->product_model->o_ring_material) }}</li>
                         <li style="font-size: 13px;">{{ $data->product_model->supporting_bolt_size }}</li>
-                        <li style="font-size: 13px;">Elbow 90°</li>
+                        <li style="font-size: 13px;">{{ $term('Elbow 90°') }}</li>
                     </ul>
                 </div>
                 <div
                     style="width: 50%; display: inline-block; vertical-align: top; box-sizing: border-box; float: right;">
                     <ul
                         style="display: inline-block; vertical-align: top; padding-left: 0; list-style: none; /*! margin-left: 3rem; */ margin-top: 1rem;">
-                        <li style="font-size: 13.5px;"><strong>Bride aspiration</strong>:</li>
-                        <li style="font-size: 13.5px;"><strong>Bride refoulement</strong>:</li>
-                        <li style="font-size: 13.5px;"><strong>Type de bride</strong>:</li>
-                        <li style="font-size: 13.5px;"><strong>N° piquage pression</strong>:</li>
-                        <li style="font-size: 13.5px;"><strong>Piquage pression</strong>:</li>
-                        <li style="font-size: 13.5px;"><strong>Vidange/Purge</strong>:</li>
+                        <li style="font-size: 13.5px;"><strong>{{ __('pdf.suction_flange') }}</strong>:</li>
+                        <li style="font-size: 13.5px;"><strong>{{ __('pdf.discharge_flange') }}</strong>:</li>
+                        <li style="font-size: 13.5px;"><strong>{{ __('pdf.flange_type') }}</strong>:</li>
+                        <li style="font-size: 13.5px;"><strong>{{ __('pdf.pressure_port_count') }}</strong>:</li>
+                        <li style="font-size: 13.5px;"><strong>{{ __('pdf.pressure_port') }}</strong>:</li>
+                        <li style="font-size: 13.5px;"><strong>{{ __('pdf.drain') }}</strong>:</li>
                     </ul>
                     <ul
                         style="display: inline-block; vertical-align: top;  list-style: none;float: right; margin-right: 40px;">
                         <li style="font-size: 13px;">{{ $data->product_model->suction_flange }}</li>
                         <li style="font-size: 13px;">{{ $data->product_model->discharge_flange }}</li>
                         <li style="font-size: 13px;">{{ $data->product_model->flange_rating }}</li>
-                        <li style="font-size: 13px;">{{ $data->product_model->no_pressure_ports }}</li>
-                        <li style="font-size: 13px;">{{ $data->product_model->pressure_ports }}</li>
-                        <li style="font-size: 13px;">{{ $data->product_model->drain_plug }}</li>
+                        <li style="font-size: 13px;">{{ $term($data->product_model->no_pressure_ports) }}</li>
+                        <li style="font-size: 13px;">{{ $term($data->product_model->pressure_ports) }}</li>
+                        <li style="font-size: 13px;">{{ $term($data->product_model->drain_plug) }}</li>
                     </ul>
                 </div>
                 <div style="clear: both;"></div>
@@ -294,7 +297,7 @@
             <section style="width: 100%; margin-top: 1rem; display: table;">
                 <div style="width: 16%; display: table-cell; vertical-align: middle;">
 
-                    <h5 style="color: #41869F; display: inline-block;">Cartouche</h5>
+                    <h5 style="color: #41869F; display: inline-block;">{{ __('pdf.cartridge') }}</h5>
 
                 </div>
                 <div style="width: 84%; display: table-cell; vertical-align: middle;">
@@ -311,11 +314,11 @@
             <section style="width: 100%;">
                 <div style="width: 50%; display: inline-block; vertical-align: middle; float: left;">
                     <ul style="display: inline-block; vertical-align: top; padding-left: 0; list-style: none;">
-                        <li style="font-size: 13.5px;"><strong>Perforation (D)</strong>:</li>
-                        <li style="font-size: 13.5px;"><strong>Pitch (P)</strong>:</li>
-                        <li style="font-size: 13.5px;"><strong>Surface</strong>:</li>
-                        <li style="font-size: 13.5px;"><strong>Porosité </strong>:</li>
-                        <li style="font-size: 13.5px; font-family: 'seguiemj' !important;"><strong>DP (mesh 1mm)**</strong>:</li>
+                        <li style="font-size: 13.5px;"><strong>{{ __('pdf.perforation') }}</strong>:</li>
+                        <li style="font-size: 13.5px;"><strong>{{ __('pdf.pitch') }}</strong>:</li>
+                        <li style="font-size: 13.5px;"><strong>{{ __('pdf.surface') }}</strong>:</li>
+                        <li style="font-size: 13.5px;"><strong>{{ __('pdf.porosity') }}</strong>:</li>
+                        <li style="font-size: 13.5px; font-family: 'seguiemj' !important;"><strong>{{ __('pdf.mesh_dp') }}</strong>:</li>
                     </ul>
                     <ul style="display: inline-block; vertical-align: top; list-style: none; margin-left: 0.5rem;">
                         <li  style="font-size: 13px;">{{ $data->product_model->perforation_d }} mm</li>
@@ -326,7 +329,7 @@
                     </ul>
                     <br>
                     <small style="font-size: 12px; font-style:italic;">
-                        ** Sur-maille 1mm est disponible en option, n'est pas inclus en standard.
+                        ** {{ __('pdf.mesh_note') }}
                     </small>
                 </div>
                 <div style="width: 50%; display: inline-block; vertical-align: middle; float: right;">
@@ -339,7 +342,7 @@
             <section style="width: 100%; margin-top: -1rem; display: table;">
                 <div style="width: 16%; display: table-cell; vertical-align: middle;">
 
-                    <h5 style="color: #41869F; display: inline-block;">Dimensions</h5>
+                    <h5 style="color: #41869F; display: inline-block;">{{ __('pdf.dimensions') }}</h5>
 
                 </div>
                 <div style="width: 84%; display: table-cell; vertical-align: middle;">
@@ -362,7 +365,7 @@
                         <li style="font-size: 13.5px;"><strong>C</strong>:</li>
                         <li style="font-size: 13.5px;"><strong>D</strong>:</li>
                         <li style="font-size: 13.5px;"><strong>E**</strong>:</li>
-                        <li style="font-size: 13.5px;"><strong>Poids</strong>:</li>
+                        <li style="font-size: 13.5px;"><strong>{{ __('pdf.weight') }}</strong>:</li>
                     </ul>
                     <ul style="display: inline-block; vertical-align: top;  list-style: none; margin-left: 40px;">
                         <li style="font-size: 13px;">{{ $data->product_model->A }} mm</li>
@@ -383,12 +386,12 @@
 
             </section>
             <small style="font-size: 12px; font-style:italic;">
-                **Charge admissible sur le SD en kg force
+                **{{ __('pdf.load_note') }}
             </small>
             <section style="width: 100%; display: table;">
                 <div style="width: 16%; display: table-cell; vertical-align: middle;">
 
-                    <h5 style="color: #41869F; display: inline-block;">Plans</h5>
+                    <h5 style="color: #41869F; display: inline-block;">{{ __('pdf.drawings') }}</h5>
 
                 </div>
                 <div style="width: 84%; display: table-cell; vertical-align: middle;">
@@ -404,7 +407,7 @@
 
         <section style="width: 100%;">
             <div style="width: 50%; display: inline-block; vertical-align: middle; float: left;">
-                <p style="margin-bottom: 0; font-size: 12px;;">Tous nos plans sont disponibles sous les format suivants:</p>
+                <p style="margin-bottom: 0; font-size: 12px;;">{{ __('pdf.drawings_intro') }}</p>
                 <ul style="display: inline-block; vertical-align: top; padding-left: 0; list-style: none;">
                     <li style="font-size: 12px; margin-right: 1rem;">2D <span>.dwg</span></li>
                     <li style="font-size: 12px; margin-right: 1rem;">3D <span>.step</span></li>
@@ -417,7 +420,7 @@
                         <a href="{{ route('cad.download', ['id' => $data->id, 'format' => $format]) }}"
                            style="display: inline-block; background: #41869F; color: white; padding: 8px 16px; border-radius: 4px; font-size: 12px;"
                            target="_blank">
-                            Télécharger .{{ $format }}
+                            {{ __('pdf.download') }} .{{ $format }}
                         </a>
                     @endforeach
                 </div>
@@ -427,7 +430,7 @@
         </section>
         <section style="margin-top: 1.5rem;">
             <div style="text-align: start;">
-                <small style="color: #999;  font-size: 10px;">Les données de ce document sont fournit à  titre indicatif et sont sujet à modification sans avertissement préalable.</small>
+                <small style="color: #999;  font-size: 10px;">{{ __('pdf.disclaimer') }}</small>
             </div>
             <div style="width: 100%; border-bottom: 1.5rem solid #41869F;"></div>
         </section>

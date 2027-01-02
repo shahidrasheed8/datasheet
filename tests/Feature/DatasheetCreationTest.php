@@ -52,7 +52,7 @@ class DatasheetCreationTest extends TestCase
     {
         $this->actingAs(User::factory()->create())->from('/datasheet')->followingRedirects()
             ->post('/storeDatasheet', $this->form(['flow_rate' => 'abc', 'model_id' => 9999]))
-            ->assertSee("La fiche technique n'a pas été créée", false)
+            ->assertSee("La fiche technique n'a pas été créée")
             ->assertSee('Veuillez saisir un nombre (ex. : 12,5).');
 
         $this->assertSame(0, Datasheet::count());
@@ -61,6 +61,6 @@ class DatasheetCreationTest extends TestCase
     public function test_page_warns_when_there_are_no_products(): void
     {
         $this->actingAs(User::factory()->create())->get('/datasheet')
-            ->assertSee("Aucun modèle n'est enregistré", false);
+            ->assertSee("Aucun modèle n'est enregistré");
     }
 }

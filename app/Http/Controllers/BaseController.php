@@ -16,8 +16,21 @@ use App\Services\CustomPDF;
 class BaseController extends Controller
 {
     //download all pdfs
-    public function allpdf()
+    /**
+     * Print the datasheet in the language picked beside it, or else the site's.
+     */
+    private function usePdfLanguage(Request $request): void
     {
+        $lang = $request->query('lang');
+
+        if (is_string($lang) && array_key_exists($lang, config('locales'))) {
+            app()->setLocale($lang);
+        }
+    }
+
+    public function allpdf(Request $request)
+    {
+        $this->usePdfLanguage($request);
         $userId = Auth::user()->id;
         $datasheets = Datasheet::where('user_id', $userId)->get();
         $pdfFiles = [];
@@ -64,7 +77,7 @@ class BaseController extends Controller
 
         Datasheet::where('user_id', $userId)->delete();
 
-        return redirect()->back()->with('status', 'Vos fiches techniques ont été supprimées.');
+        return redirect()->back()->with('status', __('Vos fiches techniques ont été supprimées.'));
     }
     // public function pdf()
     // {
@@ -83,6 +96,7 @@ class BaseController extends Controller
     {
         // //   return view('pdf');
         // //dd($request->all());
+        $this->usePdfLanguage($request);
         $id = $request->id;
         $data = Datasheet::where('user_id', Auth::id())->findOrFail($id);
         // // dd($data->product_model->modal_name);
@@ -118,11 +132,11 @@ class BaseController extends Controller
             'quantity' => 'required|integer',
             'model_id' => 'required|integer|exists:product_models,id',
         ], [
-            'required' => 'Ce champ est obligatoire.',
-            'date' => 'Veuillez saisir une date valide.',
-            'numeric' => 'Veuillez saisir un nombre (ex. : 12,5).',
-            'integer' => 'Veuillez saisir un nombre entier.',
-            'exists' => "Ce modèle n'existe plus, veuillez en choisir un autre.",
+            'required' => __('Ce champ est obligatoire.'),
+            'date' => __('Veuillez saisir une date valide.'),
+            'numeric' => __('Veuillez saisir un nombre (ex. : 12,5).'),
+            'integer' => __('Veuillez saisir un nombre entier.'),
+            'exists' => __("Ce modèle n'existe plus, veuillez en choisir un autre."),
         ]);
         $user_id = Auth::user()->id;
         //dd(  $user_id);

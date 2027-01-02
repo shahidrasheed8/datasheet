@@ -41,8 +41,8 @@ class AdminDashboardController extends Controller
                 $recentActivities[] = [
                     'user_name' => $user->name,
                     'user_email' => $user->email,
-                    'action' => 'Created datasheet',
-                    'details' => "Client: {$datasheet->client_name}, Project: {$datasheet->project_name}",
+                    'action' => __('Created datasheet'),
+                    'details' => __('Client: :client, Project: :project', ['client' => $datasheet->client_name, 'project' => $datasheet->project_name]),
                     'date' => $datasheet->created_at,
                 ];
             }
@@ -72,7 +72,7 @@ class AdminDashboardController extends Controller
         $approved = User::whereKey($user->id)->whereNull('approved_at')->update(['approved_at' => now()]);
 
         if (! $approved) {
-            return back()->with('status', "{$user->email} was already approved.");
+            return back()->with('status', __(':email was already approved.', ['email' => $user->email]));
         }
 
         $sent = rescue(function () use ($user) {
@@ -82,7 +82,7 @@ class AdminDashboardController extends Controller
         }, false);
 
         return back()->with('status', $sent
-            ? "{$user->email} approved. A confirmation email was sent."
-            : "{$user->email} approved, but the confirmation email could not be sent.");
+            ? __(':email approved. A confirmation email was sent.', ['email' => $user->email])
+            : __(':email approved, but the confirmation email could not be sent.', ['email' => $user->email]));
     }
 }
