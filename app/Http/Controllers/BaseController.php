@@ -21,6 +21,7 @@ class BaseController extends Controller
         $userId = Auth::user()->id;
         $datasheets = Datasheet::where('user_id', $userId)->get();
         $pdfFiles = [];
+        File::ensureDirectoryExists(storage_path('app/temp'));
 
         // Generate individual PDFs for each datasheet
         foreach ($datasheets as $data) {
@@ -46,7 +47,7 @@ class BaseController extends Controller
 
         // Output the combined PDF
         $combinedFileName = 'combined.pdf';
-        $combinedPdf = $fpdi->Output('S');
+        $combinedPdf = $fpdi->Output($combinedFileName, 'S');
 
         // Clean up temporary files
         foreach ($pdfFiles as $file) {
@@ -55,7 +56,7 @@ class BaseController extends Controller
 
         return response()->streamDownload(function () use ($combinedPdf) {
             echo $combinedPdf;
-        }, $combinedFileName);
+        }, $combinedFileName, ['Content-Type' => 'application/pdf']);
     }
     public function deleteDatasheet(Request $request)
     {
@@ -63,7 +64,7 @@ class BaseController extends Controller
 
         Datasheet::where('user_id', $userId)->delete();
 
-        return redirect()->back()->with('status', 'Datasheets deleted successfully.');
+        return redirect()->back()->with('status', 'Vos fiches techniques ont été supprimées.');
     }
     // public function pdf()
     // {
@@ -101,9 +102,12 @@ class BaseController extends Controller
     }
     public function storeDatasheet(Request $request)
     {
-        //dd($request->all());
-        // Validate the request data
-        $validated = $request->validate([
+        // French keyboards type decimals with a comma (12,5).
+        if (is_string($request->flow_rate)) {
+            $request->merge(['flow_rate' => str_replace(',', '.', trim($request->flow_rate))]);
+        }
+
+        $request->validate([
             'client_name' => 'required',
             'project_name' => 'required',
             'date' => 'required|date',
@@ -112,7 +116,13 @@ class BaseController extends Controller
             'temperature' => 'required',
             'position' => 'required',
             'quantity' => 'required|integer',
-            'model_id' => 'required|integer',
+            'model_id' => 'required|integer|exists:product_models,id',
+        ], [
+            'required' => 'Ce champ est obligatoire.',
+            'date' => 'Veuillez saisir une date valide.',
+            'numeric' => 'Veuillez saisir un nombre (ex. : 12,5).',
+            'integer' => 'Veuillez saisir un nombre entier.',
+            'exists' => "Ce modèle n'existe plus, veuillez en choisir un autre.",
         ]);
         $user_id = Auth::user()->id;
         //dd(  $user_id);
@@ -129,12 +139,9 @@ class BaseController extends Controller
             'user_id' => $user_id,
         );
 
-        if ($validated) {
-            Datasheet::create($data);
-            return redirect()->back();
-        } else {
-            return back()->withErrors($validated);
-        }
+        $datasheet = Datasheet::create($data);
+
+        return redirect()->route('datasheet')->with('created_id', $datasheet->id);
     }
     public function insertRecord()
 

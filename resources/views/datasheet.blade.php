@@ -9,6 +9,22 @@
     <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
         <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
             <div class="p-6 text-gray-900">
+                <?php $modals = App\Models\ProductModel::get(); ?>
+                @if (session('created_id'))
+                    <div class="alert alert-success" role="status">
+                        La fiche technique a été créée.
+                        <a href="{{ route('pdf', ['id' => session('created_id')]) }}" target="_blank" class="alert-link">Ouvrir le PDF</a>
+                    </div>
+                @endif
+                @if (session('status'))
+                    <div class="alert alert-success" role="status">{{ session('status') }}</div>
+                @endif
+                @if ($errors->any())
+                    <div class="alert alert-danger" role="alert">La fiche technique n'a pas été créée. Veuillez corriger les champs indiqués ci-dessous.</div>
+                @endif
+                @if ($modals->isEmpty())
+                    <div class="alert alert-warning" role="alert">Aucun modèle n'est enregistré dans la base de données : il est impossible de créer une fiche technique.</div>
+                @endif
                 <div class="row">
                     <div class="col-12 col-lg-6">
                         <form action="{{ route('storeDatasheet') }}" method="POST" class="form-control">
@@ -92,7 +108,6 @@
                                 </div>
                             </div>
                             <div class="row mb-3">
-                                <?php $modals = App\Models\ProductModel::get(); ?>
                                 <div class="col-6">
                                     <label for="model_id" class="form-label">Modèle:</label>
                                 </div>
@@ -135,16 +150,19 @@
                                 <div class="col-6">
                                     <button class="form-control btn btn-dark bg-dark" type="submit">Créer la fiche technique</button>
                                 </div>
-                            </form>
                             <div class="col-6">
-                                <a class="form-control btn btn-dark bg-dark" href="{{ route('deleteDatasheet') }}">Supprimer les fiches techniques</a>
+                                <a class="form-control btn btn-dark bg-dark" href="{{ route('deleteDatasheet') }}" onclick="return confirm('Supprimer toutes vos fiches techniques ? Cette action est irréversible.')">Supprimer les fiches techniques</a>
                             </div>
-                        </div>
+                            </div>
+                        </form>
                     </div>
                     <div class="col-12 col-lg-6 mt-4 mt-lg-0">
                         @php
                             $datasheets = App\Models\Datasheet::where('user_id', Auth::user()->id)->get();
                         @endphp
+                        @if ($datasheets->isEmpty())
+                            <p class="text-muted">Vos fiches techniques et leurs PDF apparaîtront ici après leur création.</p>
+                        @endif
                         @foreach ($datasheets as $datasheet)
                             <div class="row mt-3">
                                 <div class="col-6">
