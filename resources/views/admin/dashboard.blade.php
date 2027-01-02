@@ -1,4 +1,4 @@
-<!x-app-layout>
+<x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
             {{ __('Administrator Dashboard') }}
@@ -9,7 +9,11 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
-                    <h3 class="font-heading text-xl font-semibold text-gray-900 mb-4">User Activities</h3>
+                    @if (session('status'))
+                        <div class="alert alert-info">{{ session('status') }}</div>
+                    @endif
+
+                    <h3 class="font-heading text-xl font-semibold text-gray-900 mb-4">Users</h3>
 
                     <div class="overflow-x-auto">
                         <table class="min-w-full bg-white rounded-lg shadow-sm">
@@ -18,7 +22,8 @@
                                     <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">User</th>
                                     <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
                                     <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Datasheets</th>
-                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Last Activity</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Registered</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Access</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -48,6 +53,16 @@
                                                 N/A
                                             @endif
                                         </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        @if ($user->isApproved())
+                                            <span class="badge bg-success">Approved</span>
+                                        @else
+                                            <form method="POST" action="{{ route('admin.users.approve', $user) }}">
+                                                @csrf
+                                                <button type="submit" class="btn btn-sm btn-dark bg-dark">Approve</button>
+                                            </form>
+                                        @endif
                                     </td>
                                 </tr>
                                 @endforeach

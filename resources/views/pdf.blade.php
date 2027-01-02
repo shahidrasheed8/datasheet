@@ -413,13 +413,13 @@
             </div>
             <div style="width: 50%; display: inline-block; vertical-align: middle; float: right;">
                 <div style="text-align: center;">
-                    @if($data->product_model)
-                        <a href="{{ route('cad.download', ['id' => $data->id]) }}"
+                    @foreach (array_keys($data->product_model?->cadFiles() ?? []) as $format)
+                        <a href="{{ route('cad.download', ['id' => $data->id, 'format' => $format]) }}"
                            style="display: inline-block; background: #41869F; color: white; padding: 8px 16px; border-radius: 4px; font-size: 12px;"
                            target="_blank">
-                            Download CAD
+                            Télécharger .{{ $format }}
                         </a>
-                    @endif
+                    @endforeach
                 </div>
             </div>
             <div style="clear: both;"></div>

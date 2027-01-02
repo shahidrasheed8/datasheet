@@ -29,22 +29,22 @@ use Illuminate\Support\Facades\Route;
 
 Route::controller(BaseController::class)->group(function () {
     Route::get('/add_post', 'add_post')->name('add_post');
-    Route::get('/datasheet', 'datasheet')->middleware(['auth', 'verified'])->name('datasheet');
-    Route::get('/pdf', 'pdf')->middleware(['auth', 'verified'])->name('pdf');
-    Route::post('/storeDatasheet', 'storeDatasheet')->middleware(['auth', 'verified'])->name('storeDatasheet');
+    Route::get('/datasheet', 'datasheet')->middleware(['auth', 'verified', 'approved'])->name('datasheet');
+    Route::get('/pdf', 'pdf')->middleware(['auth', 'verified', 'approved'])->name('pdf');
+    Route::post('/storeDatasheet', 'storeDatasheet')->middleware(['auth', 'verified', 'approved'])->name('storeDatasheet');
     Route::get('/insertRecord', 'insertRecord')->name('insertRecord');
-    Route::get('/deleteDatasheet', 'deleteDatasheet')->middleware(['auth', 'verified'])->name('deleteDatasheet');
-    Route::get('/allpdf', 'allpdf')->middleware(['auth', 'verified'])->name('allpdf');
-    Route::get('/cad/download/{id}', 'cadDownload')->name('cad.download')->middleware(['auth', 'verified']);
+    Route::get('/deleteDatasheet', 'deleteDatasheet')->middleware(['auth', 'verified', 'approved'])->name('deleteDatasheet');
+    Route::get('/allpdf', 'allpdf')->middleware(['auth', 'verified', 'approved'])->name('allpdf');
+    Route::get('/cad/download/{id}/{format}', 'cadDownload')->name('cad.download')->middleware(['auth', 'verified', 'approved']);
 });
 
 Route::get('/dashboard', function () {
     return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+})->middleware(['auth', 'verified', 'approved'])->name('dashboard');
 
 Route::get('/', function () {
     return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+})->middleware(['auth', 'verified', 'approved'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -53,8 +53,9 @@ Route::middleware('auth')->group(function () {
 });
 
 // Admin routes
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'verified', 'admin'])->group(function () {
     Route::get('/admin', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
+    Route::post('/admin/users/{user}/approve', [AdminDashboardController::class, 'approve'])->name('admin.users.approve');
 });
 
 require __DIR__ . '/auth.php';

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Notifications\AccountApproved;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -13,14 +14,8 @@ class AdminDashboardController extends Controller
      */
     public function index(Request $request)
     {
-        // Simple admin check - emails configured in config
-        $admins = config('admin.admin_emails', []);
-        if (!in_array($request->user()->email, $admins)) {
-            abort(403, 'Unauthorized action.');
-        }
-
         // Get all users with their registration data
-        $users = User::latest()->get();
+        $users = User::orderByRaw('approved_at is null desc')->latest()->get();
 
         // Get datasheet counts per user
         $datasheetCounts = DB::table('datasheets')
@@ -66,5 +61,28 @@ class AdminDashboardController extends Controller
             'datasheetCountMap' => $datasheetCountMap,
             'recentActivities' => $recentActivities,
         ]);
+    }
+
+    /**
+     * Approve a pending account and tell the user by mail.
+     */
+    public function approve(User $user)
+    {
+        // Conditional update, so a double click cannot send the mail twice.
+        $approved = User::whereKey($user->id)->whereNull('approved_at')->update(['approved_at' => now()]);
+
+        if (! $approved) {
+            return back()->with('status', "{$user->email} was already approved.");
+        }
+
+        $sent = rescue(function () use ($user) {
+            $user->notify(new AccountApproved);
+
+            return true;
+        }, false);
+
+        return back()->with('status', $sent
+            ? "{$user->email} approved. A confirmation email was sent."
+            : "{$user->email} approved, but the confirmation email could not be sent.");
     }
 }

@@ -22,7 +22,6 @@ class User extends Authenticatable implements MustVerifyEmailContract
         'name',
         'email',
         'password',
-        'email_verified_at',
     ];
 
     /**
@@ -42,6 +41,22 @@ class User extends Authenticatable implements MustVerifyEmailContract
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
+        'approved_at' => 'datetime',
         'password' => 'hashed',
     ];
+
+
+    /**
+     * Administrators are the verified accounts listed in ADMIN_EMAILS.
+     */
+    public function isAdmin(): bool
+    {
+        return $this->hasVerifiedEmail()
+            && in_array(strtolower($this->email), array_map('strtolower', config('admin.admin_emails')), true);
+    }
+
+    public function isApproved(): bool
+    {
+        return $this->approved_at !== null || $this->isAdmin();
+    }
 }
